@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Customer Management System Proposal - Bokamoso</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#f0f4f8',
+                            100: '#dbeafe',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        bronze: {
+                            DEFAULT: '#9a3412',
+                        },
+                        deloitte: {
+                            gray: '#f3f4f6',
+                            text: '#374151',
+                            dark: '#111827',
+                            muted: '#6b7280',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+        
+        /* Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* PDF Printing Optimization */
+        @media print {
+            body {
+                background: white;
+                color: #111827;
+                font-size: 12pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+                break-before: page;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0;
+            }
+            /* Reset absolute sizing for paper rendering */
+            .pdf-page {
+                width: 210mm;
+                min-height: 297mm;
+                padding: 20mm !important;
+                margin: 0 auto;
+                box-shadow: none !important;
+                background: white !important;
+            }
+        }
+
+        /* Screen Presentation Frame */
+        @media screen {
+            .pdf-page {
+                width: 210mm;
+                min-height: 297mm;
+                background: #ffffff;
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-slate-200">
+
+    <!-- Sticky Navigation Utility (Export / Simulation Controls) -->
+    <header class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 py-3 px-6 shadow-sm">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="bg-slate-900 text-white text-xs tracking-widest uppercase font-semibold px-2.5 py-1 rounded">BOKAMOSO</span>
+                <span class="text-xs text-slate-500 font-medium">| Digital Transformation Strategy & Ops</span>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button onclick="window.print()" class="flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-md transition-colors shadow">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span>Export/Print PDF (A4)</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Outer Wrapper -->
+    <main class="py-10 no-print-bg max-w-[210mm] mx-auto space-y-12 pb-24">
+
+        <!-- ========================================== -->
+        <!-- COVER PAGE -->
+        <!-- ========================================== -->
+        <section class="pdf-page relative flex flex-col justify-between p-16 overflow-hidden">
+            <!-- Decorative Minimal Lines -->
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-900"></div>
+            
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-xs tracking-[0.2em] font-semibold text-slate-500 uppercase">Strategic Advisory Report</p>
+                    <div class="w-12 h-1 bg-slate-900 mt-2"></div>
+                </div>
+                <div class="text-right">
+                    <h3 class="font-serif italic text-xl font-bold tracking-tight text-slate-900">Bokamoso.</h3>
+                    <p class="text-[9px] uppercase tracking-wider text-slate-400">Business Intelligence & Automation</p>
+                </div>
+            </div>
+
+            <!-- Core Title Block -->
+            <div class="my-auto space-y-6">
+                <p class="text-xs uppercase tracking-widest font-bold text-slate-500">Proposal & Business Analysis</p>
+                <h1 class="text-4xl md:text-5xl font-serif text-slate-900 font-light leading-tight">
+                    Digital Customer Management System
+                </h1>
+                <p class="text-sm text-slate-600 max-w-lg leading-relaxed font-light">
+                    Transforming operational throughput, customer life-cycle retention, and data infrastructure for a premium car care operation.
+                </p>
+                
+                <!-- Modern Minimal Car Wash Representation -->
+                <div class="relative w-full h-64 bg-slate-100 rounded-lg overflow-hidden border border-slate-200 mt-8 group">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-slate-900/40 via-slate-900/10 to-transparent z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&q=80&w=1200" 
+                         alt="Modern Automated Premium Car Wash" 
+                         class="w-full h-full object-cover grayscale opacity-90 mix-blend-multiply" />
+                    <div class="absolute bottom-6 left-6 z-20 text-white">
+                        <span class="text-xs tracking-wider uppercase bg-white/20 backdrop-blur px-2 py-1 rounded">Facility Operations Blueprint</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Details -->
+            <div class="border-t border-slate-200 pt-8 grid grid-cols-2 gap-4 text-xs">
+                <div>
+                    <span class="text-slate-400 block uppercase tracking-wider mb-1">Prepared For</span>
+                    <span class="font-semibold text-slate-900">Gawie & Shareholders</span>
+                    <span class="block text-slate-500">Car Wash Business Syndicate</span>
+                </div>
+                <div class="text-right">
+                    <span class="text-slate-400 block uppercase tracking-wider mb-1">Prepared By</span>
+                    <span class="font-semibold text-slate-900">Bokamoso</span>
+                    <span class="block text-slate-500">Johannesburg, South Africa &bull; <span class="current-year">2026</span></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- EXECUTIVE SUMMARY -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-300"></div>
+            
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 01 / Context & Vision</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 02</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-6">Executive Summary</h2>
+
+                <!-- Executive Copy -->
+                <div class="space-y-6 text-slate-600 text-sm leading-relaxed font-light">
+                    <p class="text-slate-900 font-normal text-base">
+                        The current operational baseline of the business is highly robust. Operating as a successfully established South African car wash enterprise with constant daily volumes, the business possesses reliable foot traffic and healthy regional positioning.
+                    </p>
+                    <p>
+                        However, analysis indicates that operations rely primarily on <strong class="text-slate-900">manual, ephemeral customer touchpoints</strong>. Currently, customer interactions exist strictly as immediate transactions with zero institutional memory. Once a vehicle leaves the premises, the relationship resets back to baseline. This creates a strategic blind spot where customer retention metrics, repeat vehicle history, frequency of spend, and lifetime value are impossible to capture or measure.
+                    </p>
+                    <p>
+                        To unlock the next horizon of profitability and expansion, Bokamoso proposes the introduction of a custom, highly targeted <strong class="text-slate-900">Digital Customer Management System</strong>. This tool will register vehicles seamlessly at check-in, map customer preferences, calculate repeat frequencies, and equip the business owners with automated visual intelligence.
+                    </p>
+                </div>
+
+                <!-- Strategic Takeaway Box -->
+                <div class="bg-slate-50 border border-slate-200 p-6 rounded-lg my-8">
+                    <h4 class="text-xs uppercase tracking-widest font-bold text-slate-900 mb-2">Primary Project Objectives:</h4>
+                    <div class="grid grid-cols-3 gap-4 text-xs mt-4">
+                        <div class="border-r border-slate-200 pr-3">
+                            <span class="text-lg font-bold text-slate-900 block">100%</span>
+                            <span class="text-slate-500">Digitization of arriving vehicle licenses & phone linkages</span>
+                        </div>
+                        <div class="border-r border-slate-200 pr-3">
+                            <span class="text-lg font-bold text-slate-900 block">Instant</span>
+                            <span class="text-slate-500">Query retrieval times for any customer's visit logs</span>
+                        </div>
+                        <div>
+                            <span class="text-lg font-bold text-slate-900 block">Data-Driven</span>
+                            <span class="text-slate-500">Identification of VIP clients for selective marketing campaigns</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; CONFIDENTIAL</span>
+                <span>DIGITAL CUSTOMER MANAGEMENT SYSTEM PROPOSAL</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- UNDERSTANDING THE BUSINESS (JOURNEY & OPPS) -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-300"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 02 / Operational Bottlenecks</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 03</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Understanding the Business</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-8">Analytic breakdown of current operational friction</p>
+
+                <!-- Current Customer Journey Diagram -->
+                <div class="mb-10">
+                    <h3 class="text-xs uppercase font-bold text-slate-900 tracking-wider mb-4 flex items-center">
+                        <i data-lucide="git-commit" class="w-4 h-4 mr-1.5 text-slate-600"></i>
+                        The Current Customer Journey (Manual Process)
+                    </h3>
+                    
+                    <div class="grid grid-cols-5 gap-3 relative text-center">
+                        <!-- Step 1 -->
+                        <div class="bg-white border border-slate-200 rounded p-3 flex flex-col justify-between min-h-[110px] relative z-10 print-shadow-none">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">01</div>
+                            <p class="text-xs font-semibold text-slate-950">Customer Arrives</p>
+                            <p class="text-[10px] text-slate-500 leading-tight">No digital logging occurs. Casual queues form.</p>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="bg-white border border-slate-200 rounded p-3 flex flex-col justify-between min-h-[110px] relative z-10 print-shadow-none">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">02</div>
+                            <p class="text-xs font-semibold text-slate-950">Vehicle Washed</p>
+                            <p class="text-[10px] text-slate-500 leading-tight">Staff execute clean manually. Details omitted.</p>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="bg-white border border-slate-200 rounded p-3 flex flex-col justify-between min-h-[110px] relative z-10 print-shadow-none">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">03</div>
+                            <p class="text-xs font-semibold text-slate-950">Payment Cleared</p>
+                            <p class="text-[10px] text-slate-500 leading-tight">Cash or POS swipe. No link to user info.</p>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="bg-white border border-slate-200 rounded p-3 flex flex-col justify-between min-h-[110px] relative z-10 print-shadow-none">
+                            <div class="text-[10px] font-bold text-slate-400 mb-1">04</div>
+                            <p class="text-xs font-semibold text-slate-950">Customer Leaves</p>
+                            <p class="text-[10px] text-slate-500 leading-tight">Facility cleared. Empty slot captured.</p>
+                        </div>
+
+                        <!-- Red Flagged Step 5 -->
+                        <div class="bg-red-50/50 border border-red-200 rounded p-3 flex flex-col justify-between min-h-[110px] relative z-10 print-shadow-none">
+                            <div class="text-[10px] font-bold text-red-500 mb-1">LEAKAGE</div>
+                            <p class="text-xs font-semibold text-red-950">Zero History Retained</p>
+                            <p class="text-[10px] text-red-700 leading-tight">Data lost forever. Lifetime value unmeasurable.</p>
+                        </div>
+
+                        <!-- Connecting Arrow Line Background (hidden on print if bugged) -->
+                        <div class="absolute top-[50%] left-0 right-0 h-0.5 bg-slate-200 -z-0 no-print"></div>
+                    </div>
+                </div>
+
+                <!-- Opportunities Identified Cards Grid -->
+                <div>
+                    <h3 class="text-xs uppercase font-bold text-slate-900 tracking-wider mb-4 flex items-center">
+                        <i data-lucide="compass" class="w-4 h-4 mr-1.5 text-slate-600"></i>
+                        Strategic Modernization Opportunities
+                    </h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 border border-slate-200 rounded-lg bg-slate-50/50">
+                            <span class="text-slate-400 text-xs block mb-1">01 / Retention Infrastructure</span>
+                            <h4 class="font-semibold text-slate-950 text-sm mb-1">Recognize Returning Customers</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Know how often a specific vehicle returns. Flag premium regulars automatically to staff to trigger loyalty benefits or VIP custom care treatment.</p>
+                        </div>
+                        <div class="p-4 border border-slate-200 rounded-lg bg-slate-50/50">
+                            <span class="text-slate-400 text-xs block mb-1">02 / Operational Efficiency</span>
+                            <h4 class="font-semibold text-slate-950 text-sm mb-1">Instant History Querying</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Search vehicle plates instantly via terminal. Identify existing customer details, specific clean preference logs, and historical transactions.</p>
+                        </div>
+                        <div class="p-4 border border-slate-200 rounded-lg bg-slate-50/50">
+                            <span class="text-slate-400 text-xs block mb-1">03 / Data Assets</span>
+                            <h4 class="font-semibold text-slate-950 text-sm mb-1">Digital Vehicle Registries</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Eliminate paper sheets or spreadsheets prone to accidental deletion. Store structured profiles containing customer data in highly secure localized cloud engines.</p>
+                        </div>
+                        <div class="p-4 border border-slate-200 rounded-lg bg-slate-50/50">
+                            <span class="text-slate-400 text-xs block mb-1">04 / Growth Preparedness</span>
+                            <h4 class="font-semibold text-slate-950 text-sm mb-1">Advanced Automation Foundation</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">Lay architectural groundwork to trigger WhatsApp updates, online reservations, loyalty discounts, and precise monthly financial performance indicators.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; STRATEGIC ADVISORY</span>
+                <span>OPPORTUNITIES LOG</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PROPOSED SOLUTION (INTERACTIVE PREVIEWS) -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-800"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 03 / Proposed Software System</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 04</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Proposed Digital Environment</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-6">Demonstration of custom systems developed for your operations</p>
+
+                <!-- Simulated Interface Tabs -->
+                <div class="mb-4 flex space-x-1 border-b border-slate-200 no-print text-xs">
+                    <button onclick="switchTab('dashboard')" id="btn-dashboard" class="px-4 py-2 font-medium text-slate-900 border-b-2 border-slate-900 transition-all">Business Executive Dashboard</button>
+                    <button onclick="switchTab('terminal')" id="btn-terminal" class="px-4 py-2 font-medium text-slate-400 hover:text-slate-700 transition-all">Operator Entry Terminal</button>
+                    <button onclick="switchTab('crm')" id="btn-crm" class="px-4 py-2 font-medium text-slate-400 hover:text-slate-700 transition-all">Customer CRM Database</button>
+                </div>
+
+                <!-- Live Functional Interfaces for Demonstration -->
+                <div class="border border-slate-200 rounded-lg p-5 bg-slate-50 relative print-shadow-none">
+                    
+                    <!-- TAB 1: Business Dashboard -->
+                    <div id="tab-dashboard" class="tab-content block space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Bokamoso Analytics Engine v1.0</span>
+                                <h3 class="text-sm font-semibold text-slate-900">Weekly Performance Executive Dashboard</h3>
+                            </div>
+                            <span class="bg-green-100 text-green-800 text-[9px] font-semibold px-2 py-0.5 rounded uppercase">Live Demonstration</span>
+                        </div>
+
+                        <!-- Statistics Grid -->
+                        <div class="grid grid-cols-4 gap-3">
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="text-[10px] text-slate-500 block">Weekly Revenue</span>
+                                <span class="text-sm font-bold text-slate-950">R 48,250</span>
+                                <span class="text-[9px] text-green-600 block mt-1">+12% vs last week</span>
+                            </div>
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="text-[10px] text-slate-500 block">Total Vehicles</span>
+                                <span class="text-sm font-bold text-slate-950">342 Vehicles</span>
+                                <span class="text-[9px] text-slate-400 block mt-1">Average 49 vehicles/day</span>
+                            </div>
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="text-[10px] text-slate-500 block">Loyalty Rate</span>
+                                <span class="text-sm font-bold text-slate-950">62% Regulars</span>
+                                <span class="text-[9px] text-indigo-600 block mt-1">High retention margin</span>
+                            </div>
+                            <div class="bg-white p-3 rounded border border-slate-200">
+                                <span class="text-[10px] text-slate-500 block">Peak Demand Hour</span>
+                                <span class="text-sm font-bold text-slate-950">11:00 - 14:00</span>
+                                <span class="text-[9px] text-slate-400 block mt-1">Saturdays/Sundays peak</span>
+                            </div>
+                        </div>
+
+                        <!-- System Visual Summary -->
+                        <p class="text-xs text-slate-500 leading-relaxed mt-2 italic">
+                            <strong>Value to Shareholders:</strong> Provides immediate visibility into weekly cash/wash throughput. Allows owners to view occupancy performance, discover trends, and make decisions remotely without needing to be physically on site.
+                        </p>
+                    </div>
+
+                    <!-- TAB 2: Operator terminal -->
+                    <div id="tab-terminal" class="tab-content hidden space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">Cashier Terminal UI</span>
+                                <h3 class="text-sm font-semibold text-slate-900">Staff Intake Interface</h3>
+                            </div>
+                            <span class="bg-blue-100 text-blue-800 text-[9px] font-semibold px-2 py-0.5 rounded uppercase">Optimized for Tablets</span>
+                        </div>
+
+                        <!-- Simulated Intake Form -->
+                        <div class="bg-white p-4 rounded-md border border-slate-200 space-y-3 text-xs">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 font-semibold uppercase mb-1">License Plate</label>
+                                    <input type="text" value="GP 482 LL" disabled class="w-full p-2 bg-slate-100 border border-slate-200 rounded font-bold uppercase text-slate-700">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 font-semibold uppercase mb-1">Customer Phone</label>
+                                    <input type="text" value="+27 82 455 1928" disabled class="w-full p-2 bg-slate-100 border border-slate-200 rounded text-slate-700">
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] text-slate-500 font-semibold uppercase mb-1">Wash Class Selected</label>
+                                    <span class="block p-2 bg-slate-900 text-white rounded font-medium text-center">Executive Full Valet</span>
+                                </div>
+                            </div>
+                            <div class="pt-2 flex justify-between items-center">
+                                <span class="text-green-700 font-bold text-[10px] flex items-center">
+                                    <i data-lucide="check-circle" class="w-3.5 h-3.5 mr-1"></i> Matches Registered Account: "Gawie"
+                                </span>
+                                <button type="button" class="bg-slate-900 text-white font-semibold text-[10px] px-3 py-1.5 rounded" disabled>Register Visit</button>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-500 leading-relaxed italic">
+                            <strong>Value to Shareholders:</strong> Simple layout ensures non-technical staff can log vehicles in under 10 seconds. Keeps queues moving rapidly while accurately tracking operations behind the scenes.
+                        </p>
+                    </div>
+
+                    <!-- TAB 3: Customer Profiles -->
+                    <div id="tab-crm" class="tab-content hidden space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="text-[10px] text-slate-400 font-bold uppercase">CRM Core Engine</span>
+                                <h3 class="text-sm font-semibold text-slate-900">Active Customer Registry</h3>
+                            </div>
+                            <span class="bg-slate-200 text-slate-800 text-[9px] font-semibold px-2 py-0.5 rounded uppercase">Database View</span>
+                        </div>
+
+                        <!-- Structured Registry Table -->
+                        <div class="bg-white rounded border border-slate-200 overflow-hidden">
+                            <table class="w-full text-left text-xs">
+                                <thead class="bg-slate-50 border-b border-slate-200 text-[10px] text-slate-400 uppercase font-semibold">
+                                    <tr>
+                                        <th class="p-2.5">Customer Name</th>
+                                        <th class="p-2.5">Plate Number</th>
+                                        <th class="p-2.5">Preferences</th>
+                                        <th class="p-2.5">Visit Count</th>
+                                        <th class="p-2.5">Last Visit</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700 font-mono">
+                                    <tr>
+                                        <td class="p-2.5 font-sans font-semibold text-slate-900">David M.</td>
+                                        <td class="p-2.5">ND 834 290</td>
+                                        <td class="p-2.5">Full Wash + Tyre Polish</td>
+                                        <td class="p-2.5">14 Visits</td>
+                                        <td class="p-2.5">Yesterday, 14:15</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-sans font-semibold text-slate-900">Sarah K.</td>
+                                        <td class="p-2.5">CA 992 104</td>
+                                        <td class="p-2.5">Interior Vacuum Only</td>
+                                        <td class="p-2.5">8 Visits</td>
+                                        <td class="p-2.5">04 July 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-sans font-semibold text-slate-900">Johan S.</td>
+                                        <td class="p-2.5">GP 112 WW</td>
+                                        <td class="p-2.5">Express Exterior wash</td>
+                                        <td class="p-2.5">22 Visits</td>
+                                        <td class="p-2.5">02 July 2026</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="text-xs text-slate-500 leading-relaxed italic">
+                            <strong>Value to Shareholders:</strong> Provides the foundation for CRM and personalized marketing. Track your top 20% of customers who generate 80% of your repeat revenue.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Print Fallback Screenshot Layout -->
+                <div class="hidden print:grid print:grid-cols-3 gap-3 my-6">
+                    <div class="border border-slate-300 rounded p-3 text-xs bg-slate-50">
+                        <h4 class="font-bold text-slate-900 mb-1">Executive Dashboard</h4>
+                        <p class="text-slate-500 text-[10px]">Real-time revenue trackers, operational capacity charts, and historical occupancy metrics visible instantly on desktop/mobile.</p>
+                    </div>
+                    <div class="border border-slate-300 rounded p-3 text-xs bg-slate-50">
+                        <h4 class="font-bold text-slate-900 mb-1">Intake Terminal</h4>
+                        <p class="text-slate-500 text-[10px]">Staff-facing simplified input designed specifically for tablets. Log plates and contact numbers inside 10 seconds.</p>
+                    </div>
+                    <div class="border border-slate-300 rounded p-3 text-xs bg-slate-50">
+                        <h4 class="font-bold text-slate-900 mb-1">Customer CRM Database</h4>
+                        <p class="text-slate-500 text-[10px]">Central secure cloud directory capturing every visit, preferred services, payment options, and total historical value.</p>
+                    </div>
+                </div>
+
+                <!-- Strategic Capabilities Block -->
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-slate-700 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 text-xs">High-Security Localized Hosting</h4>
+                            <p class="text-[11px] text-slate-500">Meets South African POPI Act guidelines for processing consumer contact numbers and automobile tracking parameters.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="smartphone" class="w-5 h-5 text-slate-700 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-semibold text-slate-900 text-xs">Mobile Responsive Architecture</h4>
+                            <p class="text-[11px] text-slate-500">Accessible through any standard web browser across tablets, smartphones, and office PCs without additional native App Store overheads.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; DEMO WORKFLOWS</span>
+                <span>PRODUCT LANDSCAPE</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- BUSINESS BENEFITS -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-300"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 04 / Business Value Proposition</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 05</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Business Benefits</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-8">Strategic impact and long-term advantages over software features</p>
+
+                <div class="space-y-6">
+                    <!-- Benefit 1 -->
+                    <div class="flex space-x-4 items-start pb-5 border-b border-slate-100">
+                        <span class="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded">BENEFIT 01</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Unlock Customer Retention Channels</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Retaining an existing customer is up to 5x cheaper than acquiring a new one. By capturing visit histories, you can launch selective retention reminders (e.g., "We haven't seen you in 3 weeks, Gawie! Book a wash this weekend and get R20 off").
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="flex space-x-4 items-start pb-5 border-b border-slate-100">
+                        <span class="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded">BENEFIT 02</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Increase Operational Performance</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Cut down manual check-in times and paperwork. Staff can search plates on their tablet to retrieve preferred services immediately, allowing them to service more cars per hour.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="flex space-x-4 items-start pb-5 border-b border-slate-100">
+                        <span class="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded">BENEFIT 03</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Build Long-Term Business Valuation</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                For business shareholders, physical structures can depreciate, but structured data grows in value. A clean, active database of several thousand local vehicle owners acts as an incredibly strong digital asset that increases the overall business valuation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div class="flex space-x-4 items-start">
+                        <span class="text-xs font-mono font-semibold text-slate-400 bg-slate-100 px-2 py-1 rounded">BENEFIT 04</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-1">Strengthen the Brand Persona</h3>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Moving from handwritten receipts to a sleek digital tablet intake instantly separates your business from informal competitors. It frames the car wash as a modern, premium, and trustworthy operation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; STRATEGIC IMPACT</span>
+                <span>VALUE METRICS</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FINANCIAL OPPORTUNITY (INTERACTIVE ROI) -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-300"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 05 / Financial Projections</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 06</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Financial Opportunity</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-6">Interactive Return on Investment (ROI) Projections</p>
+
+                <!-- Educational Note -->
+                <p class="text-xs text-slate-600 mb-6 leading-relaxed">
+                    <em>These figures are illustrative models designed to help stakeholders visualize potential revenue gains based on conservative increments in customer retention and lifetime value.</em>
+                </p>
+
+                <!-- Interactive ROI Simulator -->
+                <div class="bg-white border border-slate-200 rounded-lg p-5 mb-6 text-xs print-shadow-none">
+                    <div class="grid grid-cols-2 gap-6 pb-4 border-b border-slate-100">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-900 uppercase tracking-wider text-[10px]">Simulated Parameters</h4>
+                            
+                            <!-- Variable 1 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-500">Avg. Spend Per Visit (R)</span>
+                                    <span class="font-mono font-bold text-slate-900" id="val-spend">R 120</span>
+                                </div>
+                                <input type="range" min="80" max="350" step="10" value="120" id="input-spend" oninput="updateROI()" class="w-full accent-slate-900 no-print">
+                            </div>
+
+                            <!-- Variable 2 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-500">Current Monthly Vehicles</span>
+                                    <span class="font-mono font-bold text-slate-900" id="val-vehicles">1,200</span>
+                                </div>
+                                <input type="range" min="500" max="3000" step="100" value="1200" id="input-vehicles" oninput="updateROI()" class="w-full accent-slate-900 no-print">
+                            </div>
+
+                            <!-- Variable 3 -->
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-500">Est. Retention Increase (%)</span>
+                                    <span class="font-mono font-bold text-slate-900" id="val-retention">8%</span>
+                                </div>
+                                <input type="range" min="2" max="25" step="1" value="8" id="input-retention" oninput="updateROI()" class="w-full accent-slate-900 no-print">
+                            </div>
+                        </div>
+
+                        <!-- ROI Results Display -->
+                        <div class="bg-slate-50 p-4 rounded-md flex flex-col justify-between border border-slate-200">
+                            <div>
+                                <span class="text-[10px] uppercase text-slate-400 tracking-wider font-bold block mb-1">Projected Returns</span>
+                                <p class="text-slate-500 leading-relaxed text-[11px]">
+                                    An increase of <strong class="text-slate-900" id="result-vehicles-count">96</strong> returning customer visits per month generates:
+                                </p>
+                            </div>
+
+                            <div class="my-3">
+                                <span class="text-2xl font-serif font-bold text-slate-950 block" id="result-monthly-rev">R 11,520</span>
+                                <span class="text-[9px] text-slate-400 block uppercase">Additional Revenue / Month</span>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-2 text-[10px] text-slate-500">
+                                <span class="block">Annual Projections: <strong class="text-slate-950" id="result-annual-rev">R 138,240</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formula breakdown -->
+                    <div class="pt-3 text-[10px] text-slate-400 leading-relaxed">
+                        * Equation: (Current Monthly Volume × Estimated Retention Increase) × Average Visit Value = New Monthly Profit Pool. 
+                        We recommend targeting a conservative 8% initial uplift within the first quarter of going live.
+                    </div>
+                </div>
+
+                <!-- Strategic Financial Insight -->
+                <div class="border-l-4 border-slate-900 pl-4 py-1">
+                    <h4 class="font-bold text-slate-900 text-xs mb-1">Consultant Financial Review</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Rather than focusing purely on acquiring new customers, this proposal maximizes the value of your current foot traffic. Elevating the frequency of visits per vehicle from 1.2 times a month to 1.5 times completely pays off the implementation costs of the digital platform within the first quarter of deployment.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; FINANCIAL ANALYSIS</span>
+                <span>ROI FORECASTING</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- FUTURE GROWTH ROADMAP -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-800"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 06 / Strategic Blueprint</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 07</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Future Growth Roadmap</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-10">Phased tactical rollout plan prioritizing business continuity</p>
+
+                <!-- Modern Roadmap Grid -->
+                <div class="space-y-6">
+                    <!-- Phase 1 & 2 -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="relative pl-6 border-l-2 border-slate-900">
+                            <div class="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-slate-900"></div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">PHASE 1 / Setup & Platform (Month 1)</span>
+                            <h4 class="font-bold text-slate-900 text-xs mb-1">Establish Brand Portal & Intake Core</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Build a sleek, high-end public informational landing page paired with the internal cloud operator database configuration.</p>
+                        </div>
+                        <div class="relative pl-6 border-l-2 border-slate-900">
+                            <div class="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-slate-900"></div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">PHASE 2 / Active Registry (Month 1-2)</span>
+                            <h4 class="font-bold text-slate-900 text-xs mb-1">Database & Vehicle Logging Launch</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Launch the simplified check-in terminal interface for physical staff, recording and indexing license plate details safely.</p>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 & 4 -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="relative pl-6 border-l-2 border-slate-300">
+                            <div class="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-slate-300"></div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">PHASE 3 / Retention Engine (Month 2-3)</span>
+                            <h4 class="font-bold text-slate-900 text-xs mb-1">Automated Loyalty Implementations</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Integrate automatic client tiering. Staff screens highlight regular visitors, allowing them to access priority service perks.</p>
+                        </div>
+                        <div class="relative pl-6 border-l-2 border-slate-300">
+                            <div class="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-slate-300"></div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">PHASE 4 / Outreach Channels (Month 3)</span>
+                            <h4 class="font-bold text-slate-900 text-xs mb-1">WhatsApp CRM Notifications</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Deploy automatic transactional text/WhatsApp alerts. Customers receive "Thank You" messages or ready alerts when valets complete washes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Phase 5 & 6 -->
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="relative pl-6 border-l-2 border-slate-300">
+                            <div class="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-slate-300"></div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">PHASE 5 / Booking Portal (Future)</span>
+                            <h4 class="font-bold text-slate-900 text-xs mb-1">Digital Reservation Systems</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Offer high-end corporate clients the ability to schedule premium detailing appointments in advance via the web portal.</p>
+                        </div>
+                        <div class="relative pl-6 border-l-2 border-slate-300">
+                            <div class="absolute -left-[7px] top-0 w-3 h-3 rounded-full bg-slate-300"></div>
+                            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold font-mono">PHASE 6 / Advanced BI (Future)</span>
+                            <h4 class="font-bold text-slate-900 text-xs mb-1">Executive Predictive Intelligence</h4>
+                            <p class="text-[11px] text-slate-500 leading-relaxed">Utilize machine learning and transaction trends to estimate staffing volumes, weather patterns, and revenue expectations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; SCALABILITY ROADMAP</span>
+                <span>FUTURE BLUEPRINT</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- WHY BOKAMOSO -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-300"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 07 / Vendor Capabilities</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 08</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Why Bokamoso</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-6">Our positioning as a business transformation firm</p>
+
+                <div class="grid grid-cols-12 gap-6 items-center">
+                    <!-- Text Side -->
+                    <div class="col-span-7 space-y-4 text-xs text-slate-600 leading-relaxed">
+                        <p class="text-slate-900 font-medium text-sm">
+                            Bokamoso is not a simple website design company or an off-the-shelf software reseller.
+                        </p>
+                        <p>
+                            We operate as a specialized <strong class="text-slate-900">business improvement and operational advisory consultancy</strong>. We evaluate businesses from a holistic viewpoint—examining queue dynamics, operational margins, user retention strategies, and shareholder objectives.
+                        </p>
+                        <p>
+                            We build systems using robust, scalable cloud infrastructure tailored to South African business realities (including offline resilience, load-shedding tolerance, POPI act compliance, and simple staff usability).
+                        </p>
+                        <p>
+                            Partnering with Bokamoso ensures your systems remain highly available, reliable, and run smoothly alongside your existing team operations.
+                        </p>
+                    </div>
+
+                    <!-- Quote Block -->
+                    <div class="col-span-5 bg-slate-50 border border-slate-200 p-5 rounded-lg">
+                        <i data-lucide="quote" class="w-6 h-6 text-slate-300 mb-2"></i>
+                        <p class="text-xs italic text-slate-800 leading-relaxed font-serif">
+                            "Technology should serve operations, not complicate them. We design tools that require minimal screen time from staff but yield maximum, actionable insights for shareholders."
+                        </p>
+                        <div class="mt-4 border-t border-slate-200 pt-3">
+                            <span class="font-bold text-slate-900 block text-[10px]">Lead Solutions Architect</span>
+                            <span class="text-[9px] text-slate-500 block uppercase">Bokamoso Technology Division</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; COMPANY OVERVIEW</span>
+                <span>PARTNERSHIP PROPOSITION</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- NEXT STEPS (TIMELINE) -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative">
+            <div class="absolute top-0 left-0 w-2 h-full bg-slate-300"></div>
+
+            <div>
+                <!-- Page Header -->
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-8">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-400">Section 08 / Implementation Plan</span>
+                    <span class="text-[10px] text-slate-400 font-mono">Page 09</span>
+                </div>
+
+                <h2 class="text-2xl font-serif text-slate-950 mb-2">Recommended Next Steps</h2>
+                <p class="text-xs text-slate-500 uppercase tracking-widest mb-10">Clear path forward from feedback to deployment</p>
+
+                <!-- Clean Vertical Timeline -->
+                <div class="space-y-6">
+                    <div class="flex space-x-4">
+                        <div class="font-mono text-xs font-bold text-slate-400 w-16 pt-0.5">STEP 01</div>
+                        <div class="border-l border-slate-300 pl-4 space-y-1">
+                            <h4 class="font-bold text-slate-900 text-xs">Proposal Review & Shareholder Consensus</h4>
+                            <p class="text-[11px] text-slate-500">Distribution of this analytical document to Gawie and all partners to establish shared consensus on digital adoption targets.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <div class="font-mono text-xs font-bold text-slate-400 w-16 pt-0.5">STEP 02</div>
+                        <div class="border-l border-slate-300 pl-4 space-y-1">
+                            <h4 class="font-bold text-slate-900 text-xs">Feedback & Fine-Tuning Session</h4>
+                            <p class="text-[11px] text-slate-500">A structured virtual or face-to-face workshop to customize system metrics, user tracking parameters, and localized hosting preferences.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <div class="font-mono text-xs font-bold text-slate-400 w-16 pt-0.5">STEP 03</div>
+                        <div class="border-l border-slate-300 pl-4 space-y-1">
+                            <h4 class="font-bold text-slate-900 text-xs">Agreement & System Engineering</h4>
+                            <p class="text-[11px] text-slate-500">Formally approving scope parameters, leading to custom software assembly, cloud setup, and user terminal configurations.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <div class="font-mono text-xs font-bold text-slate-400 w-16 pt-0.5">STEP 04</div>
+                        <div class="border-l border-slate-300 pl-4 space-y-1">
+                            <h4 class="font-bold text-slate-900 text-xs">Operational Training & Go-Live</h4>
+                            <p class="text-[11px] text-slate-500">On-site training session for operational check-in staff. Smooth terminal launch with real-time shadow monitoring to ensure zero disruption to current visitor patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="border-t border-slate-100 pt-4 flex justify-between items-center text-[10px] text-slate-400">
+                <span>BOKAMOSO &bull; GO-LIVE TACTICS</span>
+                <span>IMPLEMENTATION PROTOCOL</span>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- CLOSING STATEMENT -->
+        <!-- ========================================== -->
+        <section class="pdf-page page-break flex flex-col justify-between p-16 relative bg-slate-950 text-white">
+            <div class="absolute top-0 left-0 w-2 h-full bg-white"></div>
+
+            <div class="flex justify-between items-start">
+                <div>
+                    <p class="text-[10px] tracking-[0.2em] font-semibold text-slate-400 uppercase">Closing Statement</p>
+                    <div class="w-8 h-0.5 bg-white mt-1"></div>
+                </div>
+                <div class="text-right">
+                    <h3 class="font-serif italic text-lg font-bold tracking-tight text-white">Bokamoso.</h3>
+                    <p class="text-[8px] uppercase tracking-wider text-slate-400">Consultancy & Systems Integration</p>
+                </div>
+            </div>
+
+            <!-- Core Statement -->
+            <div class="my-auto space-y-6 max-w-lg">
+                <p class="text-xs uppercase tracking-widest font-semibold text-slate-400">In Partnership for Sustainable Growth</p>
+                
+                <h2 class="text-2xl md:text-3xl font-serif text-white font-light leading-relaxed">
+                    "The objective of this proposal is not simply to introduce new technology, but to create a stronger foundation for sustainable business growth."
+                </h2>
+                
+                <p class="text-xs text-slate-400 leading-relaxed font-light">
+                    As South Africa's digital landscape matures, forward-thinking enterprises must capture and secure their data assets to remain competitive. We look forward to partnering with Gawie and the entire shareholder team to build a highly optimized, digital-first operation.
+                </p>
+            </div>
+
+            <!-- Final Footer -->
+            <div class="border-t border-slate-800 pt-6 flex justify-between items-center text-[10px] text-slate-500">
+                <span>BOKAMOSO DIGITAL INITIATIVES &copy; <span class="current-year">2026</span></span>
+                <span>SECURE &bull; SECURE &bull; OPTIMIZE</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Scripts -->
+    <script>
+        // Init Lucide Icons
+        window.onload = function() {
+            lucide.createIcons();
+            
+            // Set dynamic current years
+            const years = document.querySelectorAll('.current-year');
+            const currentYear = new Date().getFullYear();
+            years.forEach(el => {
+                el.textContent = currentYear;
+            });
+        };
+
+        // Interactive Interface tab Switcher logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Show selected tab content
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.add('block');
+
+            // Reset tab button styles
+            const buttons = [
+                { id: 'btn-dashboard', name: 'dashboard' },
+                { id: 'btn-terminal', name: 'terminal' },
+                { id: 'btn-crm', name: 'crm' }
+            ];
+
+            buttons.forEach(btn => {
+                const el = document.getElementById(btn.id);
+                if (btn.name === tabId) {
+                    el.classList.add('text-slate-900', 'border-slate-900', 'border-b-2');
+                    el.classList.remove('text-slate-400');
+                } else {
+                    el.classList.remove('text-slate-900', 'border-slate-900', 'border-b-2');
+                    el.classList.add('text-slate-400');
+                }
+            });
+        }
+
+        // Interactive ROI Calculation logic
+        function updateROI() {
+            // Inputs
+            const spend = parseFloat(document.getElementById('input-spend').value);
+            const vehicles = parseFloat(document.getElementById('input-vehicles').value);
+            const retention = parseFloat(document.getElementById('input-retention').value);
+
+            // Labels update
+            document.getElementById('val-spend').textContent = 'R ' + spend;
+            document.getElementById('val-vehicles').textContent = Number(vehicles).toLocaleString();
+            document.getElementById('val-retention').textContent = retention + '%';
+
+            // Calculations
+            const retainedVolume = Math.round((vehicles * (retention / 100)));
+            const monthlyRevenue = Math.round(retainedVolume * spend);
+            const annualRevenue = monthlyRevenue * 12;
+
+            // Outputs
+            document.getElementById('result-vehicles-count').textContent = retainedVolume;
+            document.getElementById('result-monthly-rev').textContent = 'R ' + Number(monthlyRevenue).toLocaleString();
+            document.getElementById('result-annual-rev').textContent = 'R ' + Number(annualRevenue).toLocaleString();
+        }
+    </script>
+</body>
+</html>
